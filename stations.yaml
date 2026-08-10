@@ -249,6 +249,16 @@ stations:
       # annonce icy-metaint mais StreamTitle est vide en permanence).
       type: none
 
+  - id: tsfjazz
+    name: "TSF Jazz"
+    # Repris du projet e-paper (pas de flux de repli connu pour cette station).
+    stream_urls:
+      - "http://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3"
+    metadata:
+      # Le flux annonce icy-metaint mais StreamTitle est vide en permanence
+      # (constaté sur le projet e-paper) - pas d'API publique trouvée non plus.
+      type: none
+
   # --- Sélection internationale -----------------------------------------------
   # Services tiers (pas Radio France) : chaque URL ci-dessous est un point de
   # départ confirmé par recherche mais À VALIDER avec mpv sur le matériel réel
