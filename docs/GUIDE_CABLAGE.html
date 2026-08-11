@@ -102,10 +102,11 @@
   .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
 
   header.masthead{
-    display:flex; flex-direction:column; gap:14px;
+    display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:start;
     padding-bottom:34px; margin-bottom:40px;
     border-bottom:1px solid var(--line);
   }
+  header.masthead .masthead-text{ display:flex; flex-direction:column; gap:14px; }
   header.masthead .lede{ font-size:19px; color:var(--ink-soft); max-width:66ch; }
   header.masthead .meta{
     display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:6px;
@@ -113,6 +114,10 @@
     font-size:13px; color:var(--ink-soft); letter-spacing:.02em;
   }
   header.masthead .meta b{ color:var(--ink); font-weight:700; }
+  header.masthead figure.photo{ margin:0; }
+  @media (max-width: 760px){
+    header.masthead{ grid-template-columns:1fr; }
+  }
 
   .callout{
     background:var(--surface); border:1px solid var(--line); border-radius:10px;
@@ -237,39 +242,45 @@
 <div class="wrap">
 
   <header class="masthead">
-    <span class="eyebrow">Guide de câblage · Raspberry Pi</span>
-    <h1>Écouter la radio IP sur votre ampli avec un Raspberry Pi — un petit projet DIY sympa et vite fait</h1>
-    <p class="lede">
-      À l'heure où la diffusion FM de certaines stations s'arrête, voici de quoi se
-      monter un tuner Internet maison : un Raspberry&nbsp;Pi, un DAC HAT pour une
-      sortie audio digne de ce nom, un afficheur LCD (pas un écran graphique — le
-      logiciel n'affiche que du texte), deux molettes façon poste vintage, des
-      boutons de préréglage — et surtout, tous les
-      petits pièges de câblage qu'on ne voit que la première fois qu'on s'y frotte
-      (diodes à l'envers, condensateur monté en série au lieu du parallèle, boutons
-      à 4 pattes qui lisent "appuyé" en permanence…). Ce guide part d'un montage
-      réellement construit et en fonctionnement, pas d'un plan théorique — les
-      numéros de broche indiqués sont ceux attendus par le
-      <a href="https://github.com/matthieuperez77/pi-radio-player-hifi" target="_blank" rel="noopener">logiciel qui fait tourner ce montage</a>,
-      libre et disponible sur GitHub ; les reprendre à l'identique, c'est
-      pouvoir réutiliser ce logiciel tel quel.
-    </p>
-    <p class="lede">
-      Un beau projet à monter seul ou en famille — pour soi, si comme le
-      créateur de ce montage on ne capte plus sa station préférée en FM, ou
-      à offrir à des grands-parents ou des amis dans le même cas. Les
-      molettes et les boutons
-      reproduisent exactement les gestes d'un vieux poste, sans la nuisance
-      visuelle d'un écran tactile à apprivoiser — le tout se branche sur un
-      ampli Hi-Fi comme un vrai tuner, pensé pour une écoute de qualité.
-    </p>
-    <div class="meta">
-      <span><b>Niveau</b> débutant DIY</span>
-      <span><b>Base</b> Raspberry Pi 3 Model B</span>
-      <span><b>Broches utilisées</b> 28 / 28 disponibles</span>
-      <span><b>Temps de montage</b> plutôt un week-end que quelques heures, avec 11 boutons à câbler et souder</span>
-      <span><b>Accès à Internet requis</b> via une box en Wi-Fi ou Ethernet (si le Raspberry est ≥&#160;Pi&#160;3)</span>
+    <div class="masthead-text">
+      <span class="eyebrow">Guide de câblage · Raspberry Pi</span>
+      <h1>Écouter la radio IP sur votre ampli avec un Raspberry Pi — un petit projet DIY sympa et vite fait</h1>
+      <p class="lede">
+        À l'heure où la diffusion FM de certaines stations s'arrête, voici de quoi se
+        monter un tuner Internet maison : un Raspberry&nbsp;Pi, un DAC HAT pour une
+        sortie audio digne de ce nom, un afficheur LCD (pas un écran graphique — le
+        logiciel n'affiche que du texte), deux molettes façon poste vintage, des
+        boutons de préréglage — et surtout, tous les
+        petits pièges de câblage qu'on ne voit que la première fois qu'on s'y frotte
+        (diodes à l'envers, condensateur monté en série au lieu du parallèle, boutons
+        à 4 pattes qui lisent "appuyé" en permanence…). Ce guide part d'un montage
+        réellement construit et en fonctionnement, pas d'un plan théorique — les
+        numéros de broche indiqués sont ceux attendus par le
+        <a href="https://github.com/matthieuperez77/pi-radio-player-hifi" target="_blank" rel="noopener">logiciel qui fait tourner ce montage</a>,
+        libre et disponible sur GitHub ; les reprendre à l'identique, c'est
+        pouvoir réutiliser ce logiciel tel quel.
+      </p>
+      <p class="lede">
+        Un beau projet à monter seul ou en famille — pour soi, si comme le
+        créateur de ce montage on ne capte plus sa station préférée en FM, ou
+        à offrir à des grands-parents ou des amis dans le même cas. Les
+        molettes et les boutons
+        reproduisent exactement les gestes d'un vieux poste, sans la nuisance
+        visuelle d'un écran tactile à apprivoiser — le tout se branche sur un
+        ampli Hi-Fi comme un vrai tuner, pensé pour une écoute de qualité.
+      </p>
+      <div class="meta">
+        <span><b>Niveau</b> débutant DIY</span>
+        <span><b>Base</b> Raspberry Pi 3 Model B</span>
+        <span><b>Broches utilisées</b> 28 / 28 disponibles</span>
+        <span><b>Temps de montage</b> plutôt un week-end que quelques heures, avec 11 boutons à câbler et souder</span>
+        <span><b>Accès à Internet requis</b> via une box en Wi-Fi ou Ethernet (si le Raspberry est ≥&#160;Pi&#160;3)</span>
+      </div>
     </div>
+    <figure class="photo">
+      <img src="images/photo-08.png" alt="Le montage réel vu de dessus : perfboards soudés, boutons de préréglage, molettes, câbles multicolores, tout à nu sans coffret.">
+      <figcaption>Le montage réel — câblage assumé à nu, pas de coffret.</figcaption>
+    </figure>
   </header>
 
   <section class="callout warn">
@@ -869,8 +880,9 @@
       <figcaption>
         Le HAT DAC (puce <b>PCM5122</b>) empilé sur le Pi, sorties
         <b>RCA</b> visibles en rouge côté ampli. Les deux molettes sont
-        montées sur des entretoises pour dégager assez de hauteur au-dessus
-        du HAT et de son perfboard d'interconnexion.
+        montées sur des entretoises en laiton — pour les tenir fermement en
+        hauteur plutôt que pour une histoire de dégagement, et parce que ça
+        donne à l'ensemble un look qui plaît à son créateur.
       </figcaption>
     </figure>
   </section>
@@ -949,11 +961,6 @@
         <img src="images/photo-04.png" alt="Vue du montage avec une plaque d'essai de test visible en arrière-plan, utilisée pour valider un composant séparément avant de le souder au montage définitif.">
         <figcaption>Une breadboard de test en arrière-plan — valider un
         composant isolément avant de le souder au montage définitif.</figcaption>
-      </figure>
-      <figure class="photo">
-        <img src="images/photo-08.png" alt="Vue de dessus du prototype avec une plaque perforée bleue portant une LED et un condensateur, boutons de préréglage visibles de part et d'autre.">
-        <figcaption>Une autre plaque de test, LED et condensateur avant
-        leur emplacement définitif dans le bloc alimentation.</figcaption>
       </figure>
     </div>
   </section>
