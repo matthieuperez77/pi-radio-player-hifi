@@ -290,12 +290,15 @@
       <div class="bom-item"><span class="bom-qty">1×</span> interrupteur à cliquet (bascule marche/arrêt)</div>
       <div class="bom-item"><span class="bom-qty">1×</span> connecteur USB (pour l'alimentation)</div>
       <div class="bom-item"><span class="bom-qty">1×</span> bloc secteur 5&#160;V / 3&#160;A</div>
+      <div class="bom-item"><span class="bom-qty">1×</span> bornier à vis (dans le chemin d'alimentation, pour les révisions futures)</div>
       <div class="bom-item"><span class="bom-qty">—</span> carte(s) circuit imprimé DIY (perfboard/prototypage)</div>
-      <div class="bom-item"><span class="bom-qty">—</span> câbles de câblage (dupont/fil rigide selon montage)</div>
+      <div class="bom-item"><span class="bom-qty">—</span> câbles dupont (signaux : I2C, boutons, encodeurs, LED)</div>
+      <div class="bom-item"><span class="bom-qty">—</span> fil électrique de section suffisante + embouts dupont à souder (alimentation uniquement — voir point de vigilance ci-dessous)</div>
     </div>
     <p class="bom-note">Outils : un fer à souder — utile dès qu'on passe du breadboard au montage définitif
-    sur carte perfboard — et un voltmètre (multimètre), pour vérifier la continuité des boutons à 4 pattes
-    et les tensions en cas de souci d'alimentation.</p>
+    sur carte perfboard, et indispensable pour souder les embouts dupont sur le fil d'alimentation — et un
+    voltmètre (multimètre), pour vérifier la continuité des boutons à 4 pattes et les tensions en cas de
+    souci d'alimentation.</p>
     <p class="bom-note" style="margin-top:8px">
       Ce montage tourne aussi bien sur un Pi&#160;Zero&#160;W que sur n'importe quel modèle plus récent que
       le Pi&#160;3 — mais inutile de sacrifier une machine plus puissante pour ça : les besoins (LCD texte,
@@ -635,12 +638,28 @@
       qualité du câblage : une connexion un peu résistive (fil fin, connecteur
       de mauvaise qualité) peut suffire à déclencher une sous-tension sous
       charge, même avec une alimentation correctement dimensionnée. Après le
-      montage, vérifiez avec <code>vcgencmd get_throttled</code> — un résultat
-      différent de <code>0x0</code> signale une sous-tension active ou passée.
-      Sur ce montage précis, ce point n'est <b>pas encore totalement réglé</b> :
-      un défaut intermittent est encore en cours de diagnostic au moment de la
-      rédaction de ce guide. À surveiller, donc, plutôt qu'à considérer comme
-      acquis.
+      montage, vérifiez avec <code>vcgencmd get_throttled</code> sous charge
+      (par exemple 4 boucles CPU en parallèle pendant 60 secondes) — un
+      résultat différent de <code>0x0</code> signale une sous-tension active
+      ou passée.
+    </p>
+    <p style="margin:12px 0 0">
+      Sur ce montage précis, c'est exactement ce qui s'est produit : sous
+      charge, sous-tension active malgré un bloc secteur 5V/3A correctement
+      dimensionné. Cause identifiée après plusieurs pistes écartées (le bloc
+      lui-même, la charge CPU/Wi-Fi, un condensateur, une boucle de masse
+      côté RCA) : le fil <b>Dupont standard reliant la breakout board aux
+      broches GPIO était trop fin</b> pour le courant réellement appelé —
+      une chute de tension purement résistive, invisible au repos et qui
+      n'apparaît que sous charge. Le fil Dupont classique convient pour des
+      signaux (I2C, boutons, encodeurs) mais pas pour l'alimentation. Solution
+      qui a réglé le problème : câbler <b>tout</b> le chemin d'alimentation
+      (bloc secteur → breakout board → broches GPIO 5V/GND) avec du fil
+      électrique de section nettement supérieure à du Dupont classique, en
+      soudant des embouts Dupont à ses extrémités pour l'interface avec le
+      header GPIO — le Dupont reste au niveau du connecteur, plus sur toute
+      la longueur du fil. Un bornier à vis inséré dans ce chemin facilite les
+      révisions ultérieures sans ressouder.
     </p>
   </section>
 

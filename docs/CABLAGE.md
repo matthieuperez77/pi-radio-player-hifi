@@ -124,6 +124,19 @@ choix fait pour réutiliser un bloc 5V/3A existant sans adaptateur, au prix
 de contourner le fusible/protection du port micro-USB (polarité à vérifier
 soigneusement à chaque intervention sur ce câblage).
 
+**Section de câble** : sur ce chemin d'alimentation (breakout board →
+broches GPIO 5V/GND), utiliser du fil électrique de section suffisante sur
+toute la longueur, pas du câble Dupont standard — trop fin, il introduit
+une chute de tension résistive qui déclenche une sous-tension sous charge
+même avec une alimentation correctement dimensionnée (5V/3A). Le fil
+Dupont classique ne convenant qu'aux signaux (I2C, GPIO logique), câbler
+l'alimentation avec un fil plus épais et souder des embouts Dupont à ses
+extrémités pour l'interface avec le header GPIO et la breakout board. Un
+bornier à vis inséré dans ce chemin facilite les révisions ultérieures.
+Vérifier après montage avec `vcgencmd get_throttled` sous charge (ex. 4
+boucles CPU en parallèle pendant 60s) — un résultat différent de `0x0`
+signale une sous-tension active ou passée.
+
 Historique de diagnostic sous-tension (chute résistive, transitoires,
 soudures) : voir les notes datées dans le suivi de projet, non reproduites
 ici pour éviter la duplication — ce fichier documente le câblage tel qu'il
