@@ -273,7 +273,7 @@
         <span><b>Niveau</b> débutant DIY</span>
         <span><b>Base</b> Raspberry Pi 3 Model B</span>
         <span><b>Broches utilisées</b> 28 / 28 disponibles</span>
-        <span><b>Temps de montage</b> plutôt un week-end que quelques heures, avec 11 boutons à câbler et souder</span>
+        <span><b>Temps de montage</b> plutôt un week-end que quelques heures, avec 10 boutons à câbler et souder</span>
         <span><b>Accès à Internet requis</b> via une box en Wi-Fi ou Ethernet (si le Raspberry est ≥&#160;Pi&#160;3)</span>
       </div>
     </div>
@@ -309,7 +309,7 @@
       <div class="bom-item"><span class="bom-qty">2×</span> résistances 330&#8239;Ω</div>
       <div class="bom-item"><span class="bom-qty">2×</span> encodeurs rotatifs</div>
       <div class="bom-item"><span class="bom-qty">1×</span> condensateur électrolytique 470&#8239;µF</div>
-      <div class="bom-item"><span class="bom-qty">11×</span> boutons poussoir (10 favoris + 1 arrêt)</div>
+      <div class="bom-item"><span class="bom-qty">10×</span> boutons poussoir (9 favoris + 1 arrêt)</div>
       <div class="bom-item"><span class="bom-qty">1×</span> interrupteur à cliquet (bascule marche/arrêt)</div>
       <div class="bom-item"><span class="bom-qty">1×</span> connecteur USB (pour l'alimentation)</div>
       <div class="bom-item"><span class="bom-qty">1×</span> bloc secteur 5&#160;V / 3&#160;A</div>
@@ -505,7 +505,7 @@
           <g>
             <rect x="1090" y="100" width="270" height="235" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
             <text x="1225" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Boutons de préréglage</text>
-            <text x="1225" y="140" text-anchor="middle" font-size="9.5" fill="var(--ink-soft)">jusqu'à 10 — un seul dessiné, câblez-en moins si besoin</text>
+            <text x="1225" y="140" text-anchor="middle" font-size="9.5" fill="var(--ink-soft)">jusqu'à 9 — un seul dessiné, câblez-en moins si besoin</text>
 
             <!-- detailed 4-leg button, diagonal wired, matching real build -->
             <g transform="translate(1155,168)">
@@ -531,7 +531,7 @@
           <!-- bundled wire, short trip down through open space above the header (never crosses the
                station encoder or the HAT — both are further left/lower) -->
           <polyline points="1180,335 1180,360 822,360 822,418" fill="none" stroke="var(--c-fav)" marker-end="url(#wend)"/>
-          <text x="1180" y="352" text-anchor="middle" font-size="9" fill="var(--c-fav)">×10 → GPIO 16,12,25,24,8,9,10,11,15,20</text>
+          <text x="1180" y="352" text-anchor="middle" font-size="9" fill="var(--c-fav)">×9 → GPIO 16,12,25,24,8,9,10,11,15</text>
 
           <!-- ================= POWER BLOCK — left, level with the Pi board itself ================= -->
           <g>
@@ -864,7 +864,7 @@
           <tr><td class="num">31</td><td class="bcm">GPIO6</td><td><span class="dot" style="background:var(--c-hat)"></span>Mute DAC — réservé noyau</td><td class="num">32</td><td class="bcm">GPIO12</td><td><span class="dot" style="background:var(--c-fav)"></span>Favori 2</td></tr>
           <tr><td class="num">33</td><td class="bcm">GPIO13</td><td><span class="dot" style="background:var(--c-encsta)"></span>Station — bouton (écran)</td><td class="num">34</td><td class="bcm">—</td><td><span class="dot" style="background:var(--c-gnd)"></span>Masse</td></tr>
           <tr><td class="num">35</td><td class="bcm">GPIO19</td><td><span class="dot" style="background:var(--c-hat)"></span>I2S LRCLK (HAT)</td><td class="num">36</td><td class="bcm">GPIO16</td><td><span class="dot" style="background:var(--c-fav)"></span>Favori 1</td></tr>
-          <tr><td class="num">37</td><td class="bcm">GPIO26</td><td><span class="dot" style="background:var(--c-hat)"></span>Réservé IR (HAT)</td><td class="num">38</td><td class="bcm">GPIO20</td><td><span class="dot" style="background:var(--c-fav)"></span>Favori 10</td></tr>
+          <tr><td class="num">37</td><td class="bcm">GPIO26</td><td><span class="dot" style="background:var(--c-hat)"></span>Réservé IR (HAT)</td><td class="num">38</td><td class="bcm">GPIO20</td><td><span class="dot" style="background:var(--c-hat)"></span>I2S DIN, réservé (HAT)</td></tr>
           <tr><td class="num">39</td><td class="bcm">—</td><td><span class="dot" style="background:var(--c-gnd)"></span>Masse</td><td class="num">40</td><td class="bcm">GPIO21</td><td><span class="dot" style="background:var(--c-hat)"></span>I2S DOUT (HAT)</td></tr>
         </tbody>
       </table>
@@ -972,11 +972,11 @@
       Montage réellement construit et utilisé au quotidien, documenté ici pour
       qu'il serve à d'autres. Les numéros de broche suivent volontairement
       ceux attendus par le logiciel qui fait tourner ce montage — seules les
-      broches I2C (2/3) et I2S (18/19/21) sont de toute façon imposées par le
+      broches I2C (2/3) et I2S (18/19/20/21) sont de toute façon imposées par le
       HAT DAC ; tout le reste peut être réparti différemment, à condition
       d'adapter aussi la configuration du logiciel en conséquence. De même,
-      les 10 boutons de préréglage sont un maximum, pas une obligation :
-      n'en câblez que quelques-uns si 10 fait beaucoup pour un premier
+      les 9 boutons de préréglage sont un maximum, pas une obligation :
+      n'en câblez que quelques-uns si 9 fait beaucoup pour un premier
       montage — une broche listée mais non câblée ne pose aucun problème en
       soi (elle reste simplement inactive). Ne retirez ses broches de la
       liste des favoris côté logiciel que si vous voulez les réutiliser pour

@@ -20,7 +20,7 @@ flowchart LR
 
     subgraph HAT["HAT InnoMaker DAC Mini (PCM5122)"]
         direction TB
-        I2S["I2S : BCLK 18 / LRCLK 19 / DOUT 21"]
+        I2S["I2S : BCLK 18 / LRCLK 19 / DIN 20 / DOUT 21"]
         MUTE["GPIO6 : mute matériel<br/>réservé par le driver noyau,<br/>PAS piloté par l'appli"]
     end
 
@@ -29,10 +29,10 @@ flowchart LR
         STA["Station : CLK 5 / DT 7 / SW 13"]
     end
 
-    subgraph FAV["10 boutons favoris"]
+    subgraph FAV["9 boutons favoris"]
         F1["1-4 : GPIO 16,12,25,24"]
         F2["5-8 : GPIO 8,9,10,11"]
-        F3["9-10 : GPIO 15,20"]
+        F3["9 : GPIO 15"]
     end
 
     subgraph MISC["Divers"]
@@ -80,7 +80,7 @@ droite, comme sur le Pi lui-même).
 | 31 | GPIO6 — Mute DAC, réservé kernel, **non piloté par l'appli** | 32 | GPIO12 — Favori 2 |
 | 33 | GPIO13 — Encodeur station SW | 34 | GND |
 | 35 | GPIO19 — I2S LRCLK (HAT) | 36 | GPIO16 — Favori 1 |
-| 37 | GPIO26 — réservé IR (HAT), évité par précaution | 38 | GPIO20 — Favori 10 |
+| 37 | GPIO26 — réservé IR (HAT), évité par précaution | 38 | GPIO20 — I2S DIN, réservé kernel, **ne pas utiliser** |
 | 39 | GND | 40 | GPIO21 — I2S DOUT (HAT) |
 
 ## Table par fonction
@@ -88,7 +88,7 @@ droite, comme sur le Pi lui-même).
 | Fonction | GPIO (BCM) | Broche physique | Notes |
 |---|---|---|---|
 | I2C (LCD + DAC) | 2 (SDA1), 3 (SCL1) | 3, 5 | Bus **I2C 1**, `dtparam=i2c_arm=on` requis. Partagé LCD (0x27) + DAC (adresse différente), pas de conflit. |
-| I2S (HAT InnoMaker DAC Mini) | 18 (BCLK), 19 (LRCLK), 21 (DOUT) | 12, 35, 40 | Piloté par le HAT/overlay `allo-boss-dac-pcm512x-audio`, **ne jamais réutiliser**. |
+| I2S (HAT InnoMaker DAC Mini) | 18 (BCLK), 19 (LRCLK), 20 (DIN), 21 (DOUT) | 12, 35, 38, 40 | Piloté par le HAT/overlay `allo-boss-dac-pcm512x-audio`, **ne jamais réutiliser**. GPIO20 (DIN) ne sert pas au DAC, mais le noyau (constaté en 6.18.60) la réserve avec les autres : l'utiliser pour un bouton fait planter l'appli au démarrage. |
 | Mute DAC (HAT InnoMaker) | 6 | 31 | Revendiqué par le **driver noyau** au boot (`gpioinfo` : consumer=`mute`, actif bas). L'appli ne le pilote **pas** — mute géré en logiciel (volume mpv à 0), voir `RadioApp.on_toggle_mute`. |
 | IR réservé (HAT InnoMaker) | 26 | 37 | Non câblé par défaut sur la variante Mini mais réservé par le constructeur — évité par précaution. |
 | ID EEPROM (convention 40-pin) | 0, 1 | 27, 28 | Jamais utilisable pour autre chose. |
@@ -103,7 +103,6 @@ droite, comme sur le Pi lui-même).
 | Favori 7 | 10 | 19 | idem — libre car SPI0 désactivé |
 | Favori 8 | 11 | 23 | idem — libre car SPI0 désactivé |
 | Favori 9 | 15 | 10 | idem — libre car UART désactivé |
-| Favori 10 | 20 | 38 | idem — broche libre générique |
 | Bouton d'arrêt | 14 | 8 | Maintien ~0.5s → arrêt propre (sudo shutdown). Libre car UART désactivé. |
 | LED action | 23 | 16 | Flash bref sur changement de station / action favori. |
 | LED lecture | 4 | 7 | Allumée en continu pendant la diffusion, clignote au changement de titre. |

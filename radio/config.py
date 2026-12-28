@@ -16,7 +16,8 @@ LCD_ROWS = 2
 # constructeur (UserManual, tableau §3.2) le 2026-07-27 :
 #   GPIO2/3   (SDA1/SCL1)  -> I2C du DAC (même bus que le LCD, adresses
 #                             différentes donc pas de conflit)
-#   GPIO18/19/21 (BCLK/LRCLK/DOUT) -> I2S, piloté par le HAT
+#   GPIO18/19/20/21 (BCLK/LRCLK/DIN/DOUT) -> I2S, piloté par le HAT (DIN
+#                inutilisé par le DAC, mais réservé par le noyau)
 #   GPIO6     -> pin de mute côté HAT, déjà revendiqué par le kernel au
 #                démarrage via le dtoverlay allo-boss-dac-pcm512x-audio
 #                (confirmé par `gpioinfo` le 2026-07-30, consumer="mute") -
@@ -27,7 +28,7 @@ LCD_ROWS = 2
 #                Mini, mais réservé par le constructeur - on l'évite pour
 #                garder l'option ouverte)
 #   GPIO0/1   (ID_SD/ID_SC) -> réservés HAT EEPROM, convention 40-pin standard
-# Ne JAMAIS réutiliser GPIO2/3/18/19/21/26/0/1 pour un bouton, une LED ou un
+# Ne JAMAIS réutiliser GPIO2/3/18/19/20/21/26/0/1 pour un bouton, une LED ou un
 # encodeur.
 #
 # Encodeur volume (gpiozero.RotaryEncoder + bouton poussoir intégré).
@@ -41,14 +42,17 @@ STATION_ENCODER_CLK_PIN = 5
 STATION_ENCODER_DT_PIN = 7
 STATION_ENCODER_SW_PIN = 13
 
-# 10 boutons favoris (appui court = charger, appui long = enregistrer),
-# indexés 1 à 10 dans cet ordre. Les 6 derniers (8, 9, 10, 11, 15, 20) sont
+# 9 boutons favoris (appui court = charger, appui long = enregistrer),
+# indexés 1 à 9 dans cet ordre. Les 5 derniers (8, 9, 10, 11, 15) sont
 # les toutes dernières broches GPIO libres du header 40 broches - plus aucune
 # de côté après ceux-ci (cf. réservations documentées plus haut : I2C, I2S,
 # HAT, encodeurs, arrêt, LEDs). GPIO8-11 libres car SPI0 désactivé
 # (`#dtparam=spi=on` commenté + `dtoverlay=nospi10` dans config.txt), GPIO15
 # libre car UART désactivé (même raison que GPIO14 pour SHUTDOWN_PIN).
-FAVORITE_BUTTON_PINS = [16, 12, 25, 24, 8, 9, 10, 11, 15, 20]
+# GPIO20 (ex-favori 10) retiré le 2026-12-28 : le noyau 6.18.60 refuse de
+# partager cette broche, réservée en bloc avec l'I2S du DAC (GPIO18-21), et
+# l'appli plantait au démarrage.
+FAVORITE_BUTTON_PINS = [16, 12, 25, 24, 8, 9, 10, 11, 15]
 
 # Bouton d'arrêt propre (maintien ~0.5s). GPIO14 libre : UART désactivé,
 # repris de l'ancien projet (radio-epaper) où ce choix a été validé.
